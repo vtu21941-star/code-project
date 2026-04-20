@@ -1,0 +1,79 @@
+#include <ESP8266WiFi.h>
+
+#include <ESP8266HTTPClient.h>
+
+#include <TinyGPS++.h>
+
+#include <SoftwareSerial.h>
+
+const char* ssid "YOUR WIFI":
+
+const char password "YOUR PASSWORD";
+
+const char server "http://YOUR IP:3000/update";
+
+TinyGPSPlus gps;
+
+SoftwareSerial gpsSerial (D5, D6);
+
+WiFiClient client;
+
+int fuelPin A0:
+
+15 int fuelValue = 0;
+
+void setup() {
+
+Serial.begin(9600);
+
+gpsSerial.begin(9600);
+
+WiFi, begin (ssid, password);
+
+while (WiFi.status() != WLCONNECTED) {
+
+}
+
+delay(500);
+
+{
+
+void loop() {
+
+while (gpsSerial.available()) {
+
+}
+
+gps.encode(gpsSerial.read());
+
+if (gps. location is Valid ()) {
+
+float lat gps.location.lat();
+
+float longps.location. Ing();
+
+fuelValue analogRead(fuelPin);
+
+if (WiFi.status() WLCONNECTED) {
+
+HTTPClient http:
+
+String url = String (server) +
+
+"?lat=" + lat + "&lon=" + lon +
+
+"&fuel=" + fuelValue;
+
+http.begin(client, url);
+
+http.GET();
+
+http.end();
+
+}
+
+}
+
+delay (5000);
+
+}
